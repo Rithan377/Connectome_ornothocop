@@ -301,6 +301,30 @@ Our next milestone is synthesizing the 10,668-neuron flight circuit into an even
 ### 7.3 Hardware-in-the-Loop (HIL) Closed-Loop Target
 Deploying the synthesized FPGA core connected via AXI-Stream / PCIe to the MuJoCo simulation environment to validate real-time silicon flight control before physical ornithopter fabrication.
 
+### 7.4 OrthoCop V3.8 Full IRL Hardware Design (57.47 mg | 35.1 mm Wingspan)
+
+<p align="center">
+  <img src="visualizations/orthocop_v3_8_irl.gif" alt="OrthoCop V3.8 IRL Closed-Loop Walk-Flight-Land Simulation" width="88%">
+  <br>
+  <i>OrthoCop V3.8 IRL closed-loop MuJoCo simulation: 6-legged piezoelectric walking, PZT wing takeoff & flight, and 6-foot grounded landing.</i>
+</p>
+
+| Walk | Flight | Landing |
+| :---: | :---: | :---: |
+| <img src="assets/v3_8_walk.png" alt="V3.8 Walk" width="100%"> | <img src="assets/v3_8_fly.png" alt="V3.8 Flight" width="100%"> | <img src="assets/v3_8_land.png" alt="V3.8 Landing" width="100%"> |
+
+#### Flex-PCB Layout (0-DRC) & FPGA Architecture (Lattice Certus-NX LFD2NX-40)
+
+| 2-Layer Kapton Flex-PCB (`orthocop_v3_2_flex.kicad_pcb`) | FPGA RTL Architecture (`orthocop_v3_3_top.v`) |
+| :---: | :---: |
+| <img src="assets/v3_8_flex_pcb_top.png" alt="V3.8 Flex-PCB Top View" width="100%"> | <img src="assets/v3_8_fpga_architecture.png" alt="V3.8 FPGA Architecture" width="100%"> |
+
+#### Multi-Material 3D CAD Assembly (`OrthoCop_Design.FCStd`)
+
+| Isometric View | Top View | Ventral View |
+| :---: | :---: | :---: |
+| <img src="assets/v3_8_irl_cad_iso.png" alt="V3.8 CAD Isometric" width="100%"> | <img src="assets/v3_8_irl_cad_top.png" alt="V3.8 CAD Top" width="100%"> | <img src="assets/v3_8_irl_cad_ventral.png" alt="V3.8 CAD Ventral" width="100%"> |
+
 ---
 
 ## 8. Quick Start & Interactive Simulation
