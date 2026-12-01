@@ -1,0 +1,61 @@
+{
+  "project": "OrthoCop V3.2 Monolithic Insect Microrobot",
+  "target_envelope": {
+    "max_diameter_mm": 24.0,
+    "wingspan_tip_to_tip_mm": 33.1,
+    "total_mass_budget_mg": 125.0,
+    "actual_cad_mass_mg": 86.96,
+    "mass_margin_pct": 30.4
+  },
+  "mass_audit_v3_2_mg": {
+    "chassis_with_scapula_pylons": 32.849,
+    "piezo_bimorph_actuators_dual": 33.291,
+    "elevated_transmissions_dual": 1.912,
+    "wings_inner_and_flex_tips_dual": 2.646,
+    "ball_pendulum_halteres_dual": 2.558,
+    "six_legs_with_flat_tarsal_pads": 8.066,
+    "fpga_bare_die_10668_snn": 4.315,
+    "optic_flow_sensor": 1.321,
+    "total_cad_mass_mg": 86.958
+  },
+  "v3_2_mechanical_architecture": {
+    "chassis_datum": "5-layer CF/Kapton SCM laminate (50/7.5/50/7.5/50 um = 0.165 mm)",
+    "wing_shoulder_pivots_mm": [3.90, 2.80, 1.35],
+    "wing_root_spacing_mm": 7.80,
+    "fpga_vertical_clearance_mm": 0.865,
+    "wing_aeroelastic_split_span_mm": 10.20,
+    "wing_root_dofs_per_side": ["cant", "stroke", "deviation", "pitch"],
+    "wingtip_aeroelastic_dofs": ["bend", "twist"],
+    "leg_tarsal_ground_plane_z_mm": -3.500,
+    "leg_foot_design": "0.68 mm flat circular sole pad + 3 splayed grip toes (flush at z=-3.50 mm)",
+    "leg_dofs_per_side": ["swing_Z", "lift_Y"],
+    "haltere_design": "12-segment curved CF stalk (1.8 mm) + 0.56 mm tungsten capitellum sphere + 0/90 deg strain pads"
+  },
+  "fabrication_stack_materials": {
+    "structural_layer": {
+      "material": "Unidirectional Carbon Fiber Prepreg (M46J / Epoxy)",
+      "cured_thickness_um": 50.0,
+      "youngs_modulus_gpa": 230.0,
+      "density_kg_m3": 1780.0
+    },
+    "flexure_hinge_layer": {
+      "material": "Polyimide film (Kapton HN / DuPont)",
+      "thickness_um": 7.5,
+      "youngs_modulus_gpa": 2.5,
+      "yield_strength_mpa": 69.0,
+      "fatigue_life_cycles": "> 10^7 at 200 Hz"
+    },
+    "wing_membrane": {
+      "material": "Biaxially-oriented Polyethylene Terephthalate (BoPET / Mylar)",
+      "thickness_um": 1.5,
+      "reinforcement": "Curved CF leading-edge spar + Rs/M/Cu venation truss"
+    }
+  },
+  "robobee_transmission_parameters": {
+    "linkage_type": "Elevated 4-bar spherical rocker with vertical PZT pushrod column",
+    "actuator_free_displacement_um": 28.0,
+    "transmission_ratio": 2.15,
+    "nominal_stroke_amplitude_deg": 132.0,
+    "flapping_resonance_hz": 160.8
+  }
+}

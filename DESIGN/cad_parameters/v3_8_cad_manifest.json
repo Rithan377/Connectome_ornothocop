@@ -1,0 +1,224 @@
+{
+  "version": "V3.8_Full_IRL",
+  "wing_pivot_mm": [
+    4.55,
+    -1.05,
+    1.6
+  ],
+  "wing_split_dx_mm": 7.28,
+  "wingspan_single_mm": 13.0,
+  "wingspan_total_mm": 35.1,
+  "single_wing_area_mm2": 39.35,
+  "mean_chord_mm": 3.027,
+  "r2_gyration_mm": 6.905,
+  "total_mass_mg": 57.47,
+  "com_mm": [
+    -0.0,
+    -0.868,
+    -0.254
+  ],
+  "pcb_summary": {
+    "traces": 134,
+    "pads": 98,
+    "vias": 28,
+    "ospi_bus_gap_mm": 0.76
+  },
+  "clearances_mm": {
+    "wing_com_offset_y_mm": 0.182,
+    "wing_above_fpga_z_mm": 1.223,
+    "midleg_below_pcb_z_mm": 0.422
+  },
+  "mass_breakdown_mg": {
+    "Chassis": 12.535,
+    "FlexPCB_Substrate": 4.307,
+    "CopperTraces": 2.368,
+    "FPGA_Substrate": 2.762,
+    "FPGA_Mold": 8.83,
+    "FPGA_Pins_Balls": 0.748,
+    "OSPI_HyperRAM": 2.325,
+    "OSPI_Balls": 0.102,
+    "Electronics_ICs": 1.008,
+    "Electronics_Metal": 1.581,
+    "PZT_Left_Ceramic": 2.746,
+    "PZT_Left_Electrodes": 0.882,
+    "PZT_Right_Ceramic": 2.746,
+    "PZT_Right_Electrodes": 0.882,
+    "Transmission_Left_CF": 0.195,
+    "Transmission_Left_Kapton": 0.016,
+    "Wing_Left_Veins": 0.328,
+    "Wing_Left_Membrane": 0.428,
+    "Wing_Left_Hinge": 0.008,
+    "WingTip_Left_Veins": 0.093,
+    "WingTip_Left_Membrane": 0.228,
+    "Transmission_Right_CF": 0.195,
+    "Transmission_Right_Kapton": 0.016,
+    "Wing_Right_Veins": 0.328,
+    "Wing_Right_Membrane": 0.428,
+    "Wing_Right_Hinge": 0.008,
+    "WingTip_Right_Veins": 0.093,
+    "WingTip_Right_Membrane": 0.228,
+    "Haltere_Left_Drive": 0.291,
+    "Haltere_Left_FlexSG": 0.006,
+    "Haltere_Left_Stalk": 0.01,
+    "Haltere_Left_TungstenBall": 0.553,
+    "Haltere_Right_Drive": 0.291,
+    "Haltere_Right_FlexSG": 0.006,
+    "Haltere_Right_Stalk": 0.01,
+    "Haltere_Right_TungstenBall": 0.553,
+    "Optic_Carriers": 0.533,
+    "Optic_Barrels": 1.117,
+    "Optic_Lenses": 0.168,
+    "Foreleg_Left_Motor": 0.895,
+    "Foreleg_Left_CF": 0.224,
+    "Foreleg_Left_KaptonFlex": 0.025,
+    "Foreleg_Right_Motor": 0.895,
+    "Foreleg_Right_CF": 0.224,
+    "Foreleg_Right_KaptonFlex": 0.025,
+    "Midleg_Left_Motor": 1.201,
+    "Midleg_Left_CF": 0.237,
+    "Midleg_Left_KaptonFlex": 0.025,
+    "Midleg_Right_Motor": 1.201,
+    "Midleg_Right_CF": 0.237,
+    "Midleg_Right_KaptonFlex": 0.025,
+    "Hindleg_Left_Motor": 0.895,
+    "Hindleg_Left_CF": 0.232,
+    "Hindleg_Left_KaptonFlex": 0.025,
+    "Hindleg_Right_Motor": 0.895,
+    "Hindleg_Right_CF": 0.232,
+    "Hindleg_Right_KaptonFlex": 0.025
+  },
+  "legs": {
+    "Foreleg_Left": {
+      "mount_mm": [
+        -2.2,
+        3.2,
+        -1.65
+      ],
+      "coxa_mm": [
+        -3.135,
+        4.103,
+        -1.75
+      ],
+      "knee_mm": [
+        -4.249,
+        5.178,
+        -0.55
+      ],
+      "foot_mm": [
+        -4.95,
+        6.05,
+        -3.45
+      ]
+    },
+    "Foreleg_Right": {
+      "mount_mm": [
+        2.2,
+        3.2,
+        -1.65
+      ],
+      "coxa_mm": [
+        3.135,
+        4.103,
+        -1.75
+      ],
+      "knee_mm": [
+        4.249,
+        5.178,
+        -0.55
+      ],
+      "foot_mm": [
+        4.95,
+        6.05,
+        -3.45
+      ]
+    },
+    "Midleg_Left": {
+      "mount_mm": [
+        -2.2,
+        -1.05,
+        -1.65
+      ],
+      "coxa_mm": [
+        -3.6,
+        -1.05,
+        -1.75
+      ],
+      "knee_mm": [
+        -5.364,
+        -1.05,
+        -0.45
+      ],
+      "foot_mm": [
+        -6.15,
+        -1.05,
+        -3.45
+      ]
+    },
+    "Midleg_Right": {
+      "mount_mm": [
+        2.2,
+        -1.05,
+        -1.65
+      ],
+      "coxa_mm": [
+        3.6,
+        -1.05,
+        -1.75
+      ],
+      "knee_mm": [
+        5.364,
+        -1.05,
+        -0.45
+      ],
+      "foot_mm": [
+        6.15,
+        -1.05,
+        -3.45
+      ]
+    },
+    "Hindleg_Left": {
+      "mount_mm": [
+        -2.2,
+        -5.15,
+        -1.65
+      ],
+      "coxa_mm": [
+        -3.171,
+        -6.088,
+        -1.75
+      ],
+      "knee_mm": [
+        -4.362,
+        -7.238,
+        -0.5
+      ],
+      "foot_mm": [
+        -5.15,
+        -8.1,
+        -3.45
+      ]
+    },
+    "Hindleg_Right": {
+      "mount_mm": [
+        2.2,
+        -5.15,
+        -1.65
+      ],
+      "coxa_mm": [
+        3.171,
+        -6.088,
+        -1.75
+      ],
+      "knee_mm": [
+        4.362,
+        -7.238,
+        -0.5
+      ],
+      "foot_mm": [
+        5.15,
+        -8.1,
+        -3.45
+      ]
+    }
+  }
+}

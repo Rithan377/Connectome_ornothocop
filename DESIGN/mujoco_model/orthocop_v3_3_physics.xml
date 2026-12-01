@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OrthoCop V3.3 — TRUE Closed-Loop Free-Body Newtonian Physics MJCF
+     Key V3.3 Physical Upgrades:
+       - NO mocap pilot / NO weld constraint: pure <freejoint name="root"/> 6-DoF rigid-body flight
+       - Lattice Certus-NX LFD2NX-40 (fpga.stl, gold-yellow) + ultra-close OSPI HyperRAM (ospi_hyperram.stl) mounted on thorax
+       - 5 kHz physics timestep (0.0002s) matching FlyBody & 1 kHz FPGA SNN+RL control ticks
+       - Ground collision spheres on all 6 flat tarsal pads (z_rest = 0.00350m flush on floor z=0)
+       - Aeroelastic wings with fluidshape="ellipsoid" + position/velocity actuators
+-->
+<mujoco model="OrthoCop_V3_3_Physics">
+  <compiler angle="degree" coordinate="local" meshdir="/home/rithan/orthocop_connectome/DESIGN/cad_models/parts"/>
+
+  <option timestep="0.0002" gravity="0 0 -9.81" density="1.225" viscosity="1.8e-5" iterations="50" tolerance="1e-8"/>
+
+  <visual>
+    <global offwidth="1920" offheight="1080"/>
+    <quality shadowsize="4096"/>
+    <map force="0.1" zfar="2.5"/>
+  </visual>
+
+  <default>
+    <joint damping="1e-4" armature="1e-6"/>
+    <geom contype="0" conaffinity="0"/>
+    <position kp="0.002" kv="0.00005"/>
+  </default>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.06 0.09 0.16" rgb2="0.01 0.02 0.05" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.14 0.17 0.22" rgb2="0.09 0.11 0.15" width="512" height="512"/>
+    <material name="ground_mat" texture="grid" texrepeat="120 120" reflectance="0.14"/>
+    <material name="chassis_mat" rgba="0.12 0.14 0.18 1"/>
+    <material name="wing_mat" rgba="0.22 0.74 0.92 0.55"/>
+    <material name="wingtip_mat" rgba="0.18 0.84 0.96 0.50"/>
+    <material name="pzt_mat" rgba="0.50 0.22 0.78 1"/>
+    <material name="leg_mat" rgba="0.28 0.32 0.40 1"/>
+    <material name="ttm_mat" rgba="0.80 0.18 0.22 1"/>
+    <material name="haltere_mat" rgba="0.90 0.60 0.10 1"/>
+    <material name="fpga_mat" rgba="0.94 0.78 0.12 1"/>
+    <material name="ospi_mat" rgba="0.08 0.10 0.14 1"/>
+    <material name="optic_mat" rgba="0.18 0.22 0.28 1"/>
+    <material name="trans_mat" rgba="0.30 0.55 0.75 1"/>
+
+    <mesh name="chassis_mesh" file="chassis.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="pzt_left_mesh" file="pzt_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="pzt_right_mesh" file="pzt_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wing_left_mesh" file="wing_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wing_right_mesh" file="wing_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wingtip_left_mesh" file="wingtip_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wingtip_right_mesh" file="wingtip_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="trans_left_mesh" file="transmission_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="trans_right_mesh" file="transmission_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="haltere_left_mesh" file="haltere_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="haltere_right_mesh" file="haltere_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fl_mesh" file="foreleg_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fr_mesh" file="foreleg_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ml_mesh" file="midleg_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="mr_mesh" file="midleg_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hl_mesh" file="hindleg_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hr_mesh" file="hindleg_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fpga_mesh" file="fpga.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ospi_mesh" file="ospi_hyperram.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="optic_mesh" file="opticflow.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" type="plane" size="0.8 0.8 0.01" material="ground_mat" contype="1" conaffinity="1" friction="1.4 0.02 0.01" solref="0.002 1"/>
+    <light directional="true" diffuse="0.85 0.85 0.92" specular="0.4 0.4 0.4" pos="0.15 0.15 0.5" dir="-0.25 -0.2 -1"/>
+    <light directional="true" diffuse="0.25 0.28 0.35" pos="-0.2 0.1 0.3" dir="0.3 -0.1 -1"/>
+    <light directional="false" diffuse="0.14 0.16 0.20" pos="0 0 0.05"/>
+
+    <camera name="hero" pos="0.028 -0.032 0.018" xyaxes="0.72 0.69 0 -0.18 0.18 0.96" fovy="46" mode="trackcom"/>
+    <camera name="side" pos="0.044 0 0.012" xyaxes="0 1 0 0 0 1" fovy="40" mode="trackcom"/>
+    <camera name="front" pos="0 0.044 0.012" xyaxes="-1 0 0 0 0 1" fovy="40" mode="trackcom"/>
+    <camera name="top" pos="0 -0.004 0.052" xyaxes="1 0 0 0 1 0" fovy="55" mode="trackcom"/>
+    <camera name="close" pos="0.018 -0.020 0.011" xyaxes="0.72 0.69 0 -0.18 0.18 0.96" fovy="34" mode="trackcom"/>
+    <camera name="chase" pos="0.012 -0.042 0.020" xyaxes="0.96 0.28 0 -0.10 0.34 0.93" fovy="48" mode="trackcom"/>
+
+    <!-- Free-flying 6-DoF rigid-body thorax (mass includes Chassis + LFD2NX-40 + OSPI HyperRAM + PZTs) -->
+    <body name="thorax" pos="0 0 0.00350">
+      <freejoint name="root"/>
+      <inertial pos="0 0 0" mass="8.52e-5" diaginertia="1.2e-10 4e-11 1.3e-10"/>
+
+      <geom type="mesh" mesh="chassis_mesh" material="chassis_mat"/>
+      <geom name="thorax_hull" type="sphere" pos="0 -0.001 0" size="0.0014" rgba="0 0 0 0" contype="1" conaffinity="1" solref="0.002 1"/>
+      <geom type="mesh" mesh="fpga_mesh" material="fpga_mat"/>
+      <geom type="mesh" mesh="ospi_mesh" material="ospi_mat"/>
+      <geom type="mesh" mesh="optic_mesh" material="optic_mat"/>
+      <geom type="mesh" mesh="pzt_left_mesh" material="pzt_mat"/>
+      <geom type="mesh" mesh="pzt_right_mesh" material="pzt_mat"/>
+      <geom type="mesh" mesh="trans_left_mesh" pos="-0.0039 0.0028 0.00135" material="trans_mat"/>
+      <geom type="mesh" mesh="trans_right_mesh" pos="0.0039 0.0028 0.00135" material="trans_mat"/>
+
+      <!-- Left Wing Assembly -->
+      <body name="wing_L" pos="-0.00390 0.00280 0.00135">
+        <joint name="wL_cant" type="hinge" axis="1 0 0" range="-45 45"/>
+        <joint name="wL_stroke" type="hinge" axis="0 0 1" range="-80 80"/>
+        <joint name="wL_dev" type="hinge" axis="0 1 0" range="-35 45"/>
+        <joint name="wL_pitch" type="hinge" axis="1 0 0" range="-70 70"/>
+        <inertial pos="-0.0035 0 0" mass="1.60e-6" diaginertia="6e-12 3e-12 6e-12"/>
+        <geom type="mesh" mesh="wing_left_mesh" material="wing_mat"/>
+        <geom name="wing_L_aero" type="box" pos="-0.0032 0 0" size="0.0031 0.0012 0.00005" rgba="0 0 0 0" fluidshape="ellipsoid" fluidcoef="0.5 0.25 1.5 1.0 1.0"/>
+        <body name="wingtip_L" pos="-0.00630 0 0">
+          <joint name="wL_bend" type="hinge" axis="0 1 0" range="-35 35"/>
+          <joint name="wL_twist" type="hinge" axis="1 0 0" range="-30 30"/>
+          <inertial pos="-0.003 0 0" mass="0.68e-6" diaginertia="2e-12 1e-12 2e-12"/>
+          <geom type="mesh" mesh="wingtip_left_mesh" material="wingtip_mat"/>
+          <geom name="wingtip_L_aero" type="box" pos="-0.002 0 0" size="0.002 0.0010 0.00004" rgba="0 0 0 0" fluidshape="ellipsoid" fluidcoef="0.5 0.25 1.5 1.0 1.0"/>
+        </body>
+      </body>
+
+      <!-- Right Wing Assembly -->
+      <body name="wing_R" pos="0.00390 0.00280 0.00135">
+        <joint name="wR_cant" type="hinge" axis="1 0 0" range="-45 45"/>
+        <joint name="wR_stroke" type="hinge" axis="0 0 1" range="-80 80"/>
+        <joint name="wR_dev" type="hinge" axis="0 -1 0" range="-35 45"/>
+        <joint name="wR_pitch" type="hinge" axis="1 0 0" range="-70 70"/>
+        <inertial pos="0.0035 0 0" mass="1.60e-6" diaginertia="6e-12 3e-12 6e-12"/>
+        <geom type="mesh" mesh="wing_right_mesh" material="wing_mat"/>
+        <geom name="wing_R_aero" type="box" pos="0.0032 0 0" size="0.0031 0.0012 0.00005" rgba="0 0 0 0" fluidshape="ellipsoid" fluidcoef="0.5 0.25 1.5 1.0 1.0"/>
+        <body name="wingtip_R" pos="0.00630 0 0">
+          <joint name="wR_bend" type="hinge" axis="0 -1 0" range="-35 35"/>
+          <joint name="wR_twist" type="hinge" axis="1 0 0" range="-30 30"/>
+          <inertial pos="0.003 0 0" mass="0.68e-6" diaginertia="2e-12 1e-12 2e-12"/>
+          <geom type="mesh" mesh="wingtip_right_mesh" material="wingtip_mat"/>
+          <geom name="wingtip_R_aero" type="box" pos="0.002 0 0" size="0.002 0.0010 0.00004" rgba="0 0 0 0" fluidshape="ellipsoid" fluidcoef="0.5 0.25 1.5 1.0 1.0"/>
+        </body>
+      </body>
+
+      <!-- Halteres -->
+      <body name="halt_L" pos="-0.0017 -0.0035 0">
+        <joint name="hL_flap" type="hinge" axis="0 1 0" range="-25 25"/>
+        <joint name="hL_cor" type="hinge" axis="0 0 1" range="-20 20"/>
+        <inertial pos="-0.0005 -0.001 -0.0002" mass="1.04e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="haltere_left_mesh" material="haltere_mat"/>
+      </body>
+      <body name="halt_R" pos="0.0017 -0.0035 0">
+        <joint name="hR_flap" type="hinge" axis="0 1 0" range="-25 25"/>
+        <joint name="hR_cor" type="hinge" axis="0 0 1" range="-20 20"/>
+        <inertial pos="0.0005 -0.001 -0.0002" mass="1.04e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="haltere_right_mesh" material="haltere_mat"/>
+      </body>
+
+      <!-- 6 Legs with tarsal pad ground contact colliders (flush at z_world = 0) -->
+      <body name="leg_FL" pos="-0.0018 0.0035 -0.00177">
+        <joint name="fl_swing" type="hinge" axis="0 0 1" range="-35 35"/>
+        <joint name="fl_lift" type="hinge" axis="0 1 0" range="-25 35"/>
+        <inertial pos="-0.002 0.001 -0.001" mass="1.01e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="fl_mesh" material="leg_mat"/>
+        <geom name="foot_FL" type="sphere" pos="-0.0024 0.0020 -0.00148" size="0.00025" rgba="0 0 0 0" contype="1" conaffinity="1" solref="0.002 1"/>
+      </body>
+      <body name="leg_FR" pos="0.0018 0.0035 -0.00177">
+        <joint name="fr_swing" type="hinge" axis="0 0 1" range="-35 35"/>
+        <joint name="fr_lift" type="hinge" axis="0 -1 0" range="-25 35"/>
+        <inertial pos="0.002 0.001 -0.001" mass="1.01e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="fr_mesh" material="leg_mat"/>
+        <geom name="foot_FR" type="sphere" pos="0.0024 0.0020 -0.00148" size="0.00025" rgba="0 0 0 0" contype="1" conaffinity="1" solref="0.002 1"/>
+      </body>
+      <body name="leg_ML" pos="-0.0018 -0.0005 -0.00177">
+        <joint name="ml_swing" type="hinge" axis="0 0 1" range="-30 30"/>
+        <joint name="ml_lift" type="hinge" axis="0 1 0" range="-30 35"/>
+        <inertial pos="-0.003 0 -0.001" mass="1.86e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="ml_mesh" material="ttm_mat"/>
+        <geom name="foot_ML" type="sphere" pos="-0.0032 0.0000 -0.00148" size="0.00025" rgba="0 0 0 0" contype="1" conaffinity="1" solref="0.002 1"/>
+      </body>
+      <body name="leg_MR" pos="0.0018 -0.0005 -0.00177">
+        <joint name="mr_swing" type="hinge" axis="0 0 1" range="-30 30"/>
+        <joint name="mr_lift" type="hinge" axis="0 -1 0" range="-30 35"/>
+        <inertial pos="0.003 0 -0.001" mass="1.86e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="mr_mesh" material="ttm_mat"/>
+        <geom name="foot_MR" type="sphere" pos="0.0032 0.0000 -0.00148" size="0.00025" rgba="0 0 0 0" contype="1" conaffinity="1" solref="0.002 1"/>
+      </body>
+      <body name="leg_HL" pos="-0.0018 -0.005 -0.00177">
+        <joint name="hl_swing" type="hinge" axis="0 0 1" range="-35 35"/>
+        <joint name="hl_lift" type="hinge" axis="0 1 0" range="-25 35"/>
+        <inertial pos="-0.002 -0.002 -0.001" mass="1.11e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="hl_mesh" material="leg_mat"/>
+        <geom name="foot_HL" type="sphere" pos="-0.0024 -0.0022 -0.00148" size="0.00025" rgba="0 0 0 0" contype="1" conaffinity="1" solref="0.002 1"/>
+      </body>
+      <body name="leg_HR" pos="0.0018 -0.005 -0.00177">
+        <joint name="hr_swing" type="hinge" axis="0 0 1" range="-35 35"/>
+        <joint name="hr_lift" type="hinge" axis="0 -1 0" range="-25 35"/>
+        <inertial pos="0.002 -0.002 -0.001" mass="1.11e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="hr_mesh" material="leg_mat"/>
+        <geom name="foot_HR" type="sphere" pos="0.0024 -0.0022 -0.00148" size="0.00025" rgba="0 0 0 0" contype="1" conaffinity="1" solref="0.002 1"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="act_wL_cant" joint="wL_cant" ctrllimited="true" ctrlrange="-45 45"/>
+    <position name="act_wL_stroke" joint="wL_stroke" ctrllimited="true" ctrlrange="-80 80"/>
+    <position name="act_wL_dev" joint="wL_dev" ctrllimited="true" ctrlrange="-35 45"/>
+    <position name="act_wL_pitch" joint="wL_pitch" ctrllimited="true" ctrlrange="-70 70"/>
+    <position name="act_wL_bend" joint="wL_bend" ctrllimited="true" ctrlrange="-35 35"/>
+    <position name="act_wL_twist" joint="wL_twist" ctrllimited="true" ctrlrange="-30 30"/>
+
+    <position name="act_wR_cant" joint="wR_cant" ctrllimited="true" ctrlrange="-45 45"/>
+    <position name="act_wR_stroke" joint="wR_stroke" ctrllimited="true" ctrlrange="-80 80"/>
+    <position name="act_wR_dev" joint="wR_dev" ctrllimited="true" ctrlrange="-35 45"/>
+    <position name="act_wR_pitch" joint="wR_pitch" ctrllimited="true" ctrlrange="-70 70"/>
+    <position name="act_wR_bend" joint="wR_bend" ctrllimited="true" ctrlrange="-35 35"/>
+    <position name="act_wR_twist" joint="wR_twist" ctrllimited="true" ctrlrange="-30 30"/>
+
+    <position name="act_hL_flap" joint="hL_flap" ctrllimited="true" ctrlrange="-25 25"/>
+    <position name="act_hL_cor" joint="hL_cor" ctrllimited="true" ctrlrange="-20 20"/>
+    <position name="act_hR_flap" joint="hR_flap" ctrllimited="true" ctrlrange="-25 25"/>
+    <position name="act_hR_cor" joint="hR_cor" ctrllimited="true" ctrlrange="-20 20"/>
+
+    <position name="act_fl_swing" joint="fl_swing" ctrllimited="true" ctrlrange="-35 35"/>
+    <position name="act_fl_lift" joint="fl_lift" ctrllimited="true" ctrlrange="-25 35"/>
+    <position name="act_fr_swing" joint="fr_swing" ctrllimited="true" ctrlrange="-35 35"/>
+    <position name="act_fr_lift" joint="fr_lift" ctrllimited="true" ctrlrange="-25 35"/>
+    <position name="act_ml_swing" joint="ml_swing" ctrllimited="true" ctrlrange="-30 30"/>
+    <position name="act_ml_lift" joint="ml_lift" ctrllimited="true" ctrlrange="-30 35"/>
+    <position name="act_mr_swing" joint="mr_swing" ctrllimited="true" ctrlrange="-30 30"/>
+    <position name="act_mr_lift" joint="mr_lift" ctrllimited="true" ctrlrange="-30 35"/>
+    <position name="act_hl_swing" joint="hl_swing" ctrllimited="true" ctrlrange="-35 35"/>
+    <position name="act_hl_lift" joint="hl_lift" ctrllimited="true" ctrlrange="-25 35"/>
+    <position name="act_hr_swing" joint="hr_swing" ctrllimited="true" ctrlrange="-35 35"/>
+    <position name="act_hr_lift" joint="hr_lift" ctrllimited="true" ctrlrange="-25 35"/>
+  </actuator>
+</mujoco>

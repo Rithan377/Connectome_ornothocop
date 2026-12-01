@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OrthoCop V3.8 — Full IRL Multi-Material Model (57.47 mg, CoM=[0, -0.868, -0.254] mm)
+     Every real hardware layer represented with true materials & STL meshes:
+       - Open-truss Carbon-Fiber / Kapton SCM chassis & hollow CF tube legs
+       - 2-layer Kapton Flex-PCB + 134 3D copper traces (including 12-wire OSPI bus w/ 8 DQ lines)
+       - Lattice LFD2NX-40 FPGA (BT interposer + mold + gold BGA solder balls & marks)
+       - OSPI HyperRAM WLCSP + solder bumps + 200V HV drivers + L1 inductor + Y1 MEMS osc + caps
+       - Dual 3-layer PZT-5H wing power bimorphs + brass center shims + 4-bar Kapton flexures
+       - Stereo micro-cameras with stepped lens barrels & coated sapphire objective lenses
+       - Dual Coriolis ball-on-stalk halteres (PZT drive + 0/90 flexures + CF stalk + Tungsten ball)
+       - 6x 2-DOF coxa piezo micro-actuator modules + bistable arched TTM jump latch
+-->
+<mujoco model="OrthoCop_V3_8_Full_IRL">
+  <compiler angle="radian" coordinate="local" meshdir="/home/rithan/orthocop_connectome/DESIGN/cad_models/parts_v3_8"/>
+
+  <option timestep="0.0001" gravity="0 0 -9.81" density="0" viscosity="0" iterations="60" tolerance="1e-10" integrator="RK4"/>
+
+  <visual>
+    <global offwidth="1920" offheight="1080"/>
+    <quality shadowsize="4096"/>
+    <map force="0.1" zfar="3.0"/>
+  </visual>
+
+  <default>
+    <joint damping="1.6e-8" armature="4e-11"/>
+    <geom contype="0" conaffinity="0"/>
+    <default class="wing_act">
+      <joint damping="1.5e-8" armature="1.2e-11"/>
+      <position kp="1.1e-4" kv="5.8e-8" ctrllimited="true"/>
+    </default>
+    <default class="tip_act">
+      <joint damping="0.6e-8" armature="4.0e-12"/>
+      <position kp="5.5e-5" kv="3.0e-8" ctrllimited="true"/>
+    </default>
+    <default class="halt_act">
+      <joint damping="0.8e-8" armature="1.5e-11"/>
+      <position kp="7.5e-5" kv="4.5e-8" ctrllimited="true"/>
+    </default>
+    <default class="leg_act">
+      <joint damping="1.5e-6" armature="5.0e-9"/>
+      <position kp="3.0e-4" kv="1.0e-6" ctrllimited="true"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.08 0.13 0.22" rgb2="0.01 0.02 0.06" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.16 0.20 0.27" rgb2="0.09 0.11 0.16" width="512" height="512"/>
+    <material name="ground_mat" texture="grid" texrepeat="140 140" reflectance="0.14"/>
+
+    <!-- Authentic IRL Engineering Materials -->
+    <material name="cf_mat" rgba="0.10 0.11 0.14 1" specular="0.35" shininess="0.35"/>
+    <material name="kapton_mat" rgba="0.78 0.44 0.08 0.90" specular="0.45" shininess="0.5"/>
+    <material name="copper_mat" rgba="0.94 0.56 0.18 1" specular="0.85" shininess="0.8"/>
+    <material name="fpga_sub_mat" rgba="0.06 0.34 0.14 1" specular="0.2" shininess="0.2"/>
+    <material name="ic_mold_mat" rgba="0.10 0.11 0.13 1" specular="0.25" shininess="0.3"/>
+    <material name="gold_mat" rgba="0.94 0.78 0.16 1" specular="0.9" shininess="0.85"/>
+    <material name="solder_mat" rgba="0.86 0.88 0.90 1" specular="0.85" shininess="0.8"/>
+    <material name="metal_mat" rgba="0.82 0.72 0.38 1" specular="0.75" shininess="0.7"/>
+    <material name="pzt_mat" rgba="0.48 0.24 0.74 1" specular="0.35" shininess="0.4"/>
+    <material name="brass_mat" rgba="0.88 0.72 0.22 1" specular="0.85" shininess="0.75"/>
+    <material name="trans_cf_mat" rgba="0.20 0.50 0.72 1" specular="0.4" shininess="0.4"/>
+    <material name="wing_mem_mat" rgba="0.28 0.82 0.96 0.50" specular="0.6" shininess="0.7"/>
+    <material name="wingtip_mem_mat" rgba="0.22 0.88 0.98 0.48" specular="0.6" shininess="0.7"/>
+    <material name="tungsten_mat" rgba="0.76 0.78 0.82 1" specular="0.9" shininess="0.85"/>
+    <material name="barrel_mat" rgba="0.08 0.09 0.11 1" specular="0.3" shininess="0.35"/>
+    <material name="lens_mat" rgba="0.14 0.62 0.90 0.85" specular="0.95" shininess="0.95"/>
+    <material name="motor_mat" rgba="0.58 0.28 0.72 1" specular="0.4" shininess="0.45"/>
+    <material name="ttm_motor_mat" rgba="0.82 0.22 0.26 1" specular="0.45" shininess="0.45"/>
+    <material name="beacon_cyan" rgba="0.10 0.90 0.95 0.65"/>
+    <material name="beacon_gold" rgba="0.98 0.78 0.18 0.65"/>
+
+    <!-- Thorax & Electronics STL Meshes -->
+    <mesh name="chassis_mesh" file="chassis.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="flexpcb_mesh" file="flexpcb_substrate.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="copper_mesh" file="copper_traces.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fpga_sub_mesh" file="fpga_substrate.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fpga_mold_mesh" file="fpga_mold.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fpga_pins_mesh" file="fpga_pins_balls.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ospi_mesh" file="ospi_hyperram.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ospi_balls_mesh" file="ospi_balls.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="elec_ics_mesh" file="electronics_ics.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="elec_metal_mesh" file="electronics_metal.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="pzt_l_cer_mesh" file="pzt_left_ceramic.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="pzt_l_el_mesh" file="pzt_left_electrodes.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="pzt_r_cer_mesh" file="pzt_right_ceramic.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="pzt_r_el_mesh" file="pzt_right_electrodes.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="opt_car_mesh" file="optic_carriers.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="opt_bar_mesh" file="optic_barrels.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="opt_len_mesh" file="optic_lenses.stl" scale="0.001 0.001 0.001"/>
+
+    <!-- Wing & Transmission STL Meshes -->
+    <mesh name="trans_l_cf_mesh" file="transmission_left_cf.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="trans_l_kap_mesh" file="transmission_left_kapton.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="trans_r_cf_mesh" file="transmission_right_cf.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="trans_r_kap_mesh" file="transmission_right_kapton.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="w_l_v_mesh" file="wing_left_veins.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="w_l_m_mesh" file="wing_left_membrane.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="w_l_h_mesh" file="wing_left_hinge.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wt_l_v_mesh" file="wingtip_left_veins.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wt_l_m_mesh" file="wingtip_left_membrane.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="w_r_v_mesh" file="wing_right_veins.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="w_r_m_mesh" file="wing_right_membrane.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="w_r_h_mesh" file="wing_right_hinge.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wt_r_v_mesh" file="wingtip_right_veins.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wt_r_m_mesh" file="wingtip_right_membrane.stl" scale="0.001 0.001 0.001"/>
+
+    <!-- Haltere STL Meshes -->
+    <mesh name="h_l_d_mesh" file="haltere_left_drive.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="h_l_f_mesh" file="haltere_left_flex.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="h_l_s_mesh" file="haltere_left_stalk.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="h_l_b_mesh" file="haltere_left_ball.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="h_r_d_mesh" file="haltere_right_drive.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="h_r_f_mesh" file="haltere_right_flex.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="h_r_s_mesh" file="haltere_right_stalk.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="h_r_b_mesh" file="haltere_right_ball.stl" scale="0.001 0.001 0.001"/>
+
+    <!-- 6x Leg STL Meshes -->
+    <mesh name="fl_m_mesh" file="foreleg_left_motor.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fl_c_mesh" file="foreleg_left_cf.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fl_k_mesh" file="foreleg_left_kapton.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fr_m_mesh" file="foreleg_right_motor.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fr_c_mesh" file="foreleg_right_cf.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fr_k_mesh" file="foreleg_right_kapton.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ml_m_mesh" file="midleg_left_motor.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ml_c_mesh" file="midleg_left_cf.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ml_k_mesh" file="midleg_left_kapton.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="mr_m_mesh" file="midleg_right_motor.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="mr_c_mesh" file="midleg_right_cf.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="mr_k_mesh" file="midleg_right_kapton.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hl_m_mesh" file="hindleg_left_motor.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hl_c_mesh" file="hindleg_left_cf.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hl_k_mesh" file="hindleg_left_kapton.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hr_m_mesh" file="hindleg_right_motor.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hr_c_mesh" file="hindleg_right_cf.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hr_k_mesh" file="hindleg_right_kapton.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" type="plane" size="1.4 1.4 0.01" material="ground_mat" contype="1" conaffinity="2" friction="1.8 0.02 0.01" solref="0.004 1.4" solimp="0.9 0.95 0.0005"/>
+    <light directional="true" diffuse="0.90 0.90 0.95" specular="0.4 0.4 0.4" pos="0.15 0.15 0.6" dir="-0.22 -0.18 -1"/>
+    <light directional="true" diffuse="0.30 0.32 0.40" pos="-0.2 0.1 0.3" dir="0.3 -0.1 -1"/>
+    <light directional="false" diffuse="0.22 0.24 0.28" pos="0 0 0.08"/>
+
+    <!-- Visual Navigation Landmarks framing the uneven 42-point loops for Eye_L / Eye_R vision -->
+    <geom name="vis_post_0" type="cylinder" pos=" 0.038  0.045 0.035" size="0.0035 0.035" material="beacon_cyan"/>
+    <geom name="vis_post_1" type="cylinder" pos="-0.042  0.055 0.042" size="0.0035 0.042" material="beacon_gold"/>
+    <geom name="vis_post_2" type="cylinder" pos="-0.045  0.012 0.032" size="0.0035 0.032" material="beacon_cyan"/>
+    <geom name="vis_post_3" type="cylinder" pos=" 0.040 -0.008 0.038" size="0.0035 0.038" material="beacon_gold"/>
+    <geom name="vis_post_4" type="cylinder" pos=" 0.000  0.075 0.048" size="0.0040 0.048" material="beacon_cyan"/>
+
+    <camera name="hero"  pos="0.026 -0.030 0.019" xyaxes="0.72 0.69 0 -0.18 0.18 0.96" fovy="44" mode="trackcom"/>
+    <camera name="side"  pos="0.050  0.000 0.015" xyaxes="0 1 0 0 0 1" fovy="40" mode="trackcom"/>
+    <camera name="front" pos="0.000  0.050 0.015" xyaxes="-1 0 0 0 0 1" fovy="40" mode="trackcom"/>
+    <camera name="top"   pos="0.000 -0.002 0.048" xyaxes="1 0 0 0 1 0" fovy="50" mode="trackcom"/>
+    <camera name="chase" pos="0.015 -0.045 0.022" xyaxes="0.96 0.28 0 -0.10 0.34 0.93" fovy="46" mode="trackcom"/>
+
+    <!-- Free-flying 6-DoF V3.8 Full IRL Thorax (57.47 mg total, CoM=[0, -0.868, -0.254] mm) -->
+    <body name="thorax" pos="0 0 0.00345">
+      <freejoint name="root"/>
+      <inertial pos="0 -0.00087 -0.00025" mass="5.170e-5" diaginertia="9.6e-11 7.6e-11 1.42e-10"/>
+
+      <!-- Stereo Compound-Eye Micro-Cameras -->
+      <camera name="eye_L" pos="-0.00130 0.00555 0.00029" xyaxes="0.819 0.574 0 -0.098 0.140 0.985" fovy="110"/>
+      <camera name="eye_R" pos=" 0.00130 0.00555 0.00029" xyaxes="0.819 -0.574 0 0.098 0.140 0.985" fovy="110"/>
+
+      <geom type="mesh" mesh="chassis_mesh" material="cf_mat"/>
+      <geom type="mesh" mesh="flexpcb_mesh" material="kapton_mat"/>
+      <geom type="mesh" mesh="copper_mesh" material="copper_mat"/>
+      <geom type="mesh" mesh="fpga_sub_mesh" material="fpga_sub_mat"/>
+      <geom type="mesh" mesh="fpga_mold_mesh" material="ic_mold_mat"/>
+      <geom type="mesh" mesh="fpga_pins_mesh" material="gold_mat"/>
+      <geom type="mesh" mesh="ospi_mesh" material="ic_mold_mat"/>
+      <geom type="mesh" mesh="ospi_balls_mesh" material="solder_mat"/>
+      <geom type="mesh" mesh="elec_ics_mesh" material="ic_mold_mat"/>
+      <geom type="mesh" mesh="elec_metal_mesh" material="metal_mat"/>
+      <geom name="fpga_guard" type="box" pos="0 -0.00120 0.00026" size="0.0029 0.0029 0.00018" rgba="0 0 0 0" contype="4" conaffinity="2"/>
+      <geom name="thorax_belly" type="box" pos="0 -0.0012 -0.00095" size="0.0017 0.0049 0.0007" rgba="0 0 0 0" contype="2" conaffinity="1" solref="0.004 1.4"/>
+
+      <geom type="mesh" mesh="opt_car_mesh" material="fpga_sub_mat"/>
+      <geom type="mesh" mesh="opt_bar_mesh" material="barrel_mat"/>
+      <geom type="mesh" mesh="opt_len_mesh" material="lens_mat"/>
+
+      <geom type="mesh" mesh="pzt_l_cer_mesh" material="pzt_mat"/>
+      <geom type="mesh" mesh="pzt_l_el_mesh" material="brass_mat"/>
+      <geom type="mesh" mesh="pzt_r_cer_mesh" material="pzt_mat"/>
+      <geom type="mesh" mesh="pzt_r_el_mesh" material="brass_mat"/>
+
+      <geom type="mesh" mesh="trans_l_cf_mesh" pos="-0.00455 -0.00105 0.00160" material="trans_cf_mat"/>
+      <geom type="mesh" mesh="trans_l_kap_mesh" pos="-0.00455 -0.00105 0.00160" material="kapton_mat"/>
+      <geom type="mesh" mesh="trans_r_cf_mesh" pos="0.00455 -0.00105 0.00160" material="trans_cf_mat"/>
+      <geom type="mesh" mesh="trans_r_kap_mesh" pos="0.00455 -0.00105 0.00160" material="kapton_mat"/>
+
+      <!-- CoM-Aligned Left Wing Assembly (+/-4.55, -1.05, +1.60 mm) -->
+      <body name="shoulder_L" pos="-0.00455 -0.00105 0.00160">
+        <joint name="wL_cant" class="wing_act" type="hinge" axis="1 0 0" range="-0.7854 0.7854"/>
+        <inertial pos="0 0 0" mass="0.15e-6" diaginertia="1.5e-12 1.5e-12 1.5e-12"/>
+        <body name="wing_L" pos="0 0 0">
+          <joint name="wL_stroke" class="wing_act" type="hinge" axis="0 0 1" range="-1.4835 1.4835"/>
+          <joint name="wL_dev" class="wing_act" type="hinge" axis="0 1 0" range="-0.6109 0.7854"/>
+          <joint name="wL_pitch" class="wing_act" type="hinge" axis="1 0 0" range="-1.2217 1.2217"/>
+          <inertial pos="-0.0036 0 0" mass="0.40e-6" diaginertia="8e-13 8e-13 1.5e-12"/>
+          <geom type="mesh" mesh="w_l_v_mesh" material="cf_mat"/>
+          <geom type="mesh" mesh="w_l_m_mesh" material="wing_mem_mat"/>
+          <geom type="mesh" mesh="w_l_h_mesh" material="kapton_mat"/>
+          <body name="wingtip_L" pos="-0.00728 0 0">
+            <joint name="wL_bend" class="tip_act" type="hinge" axis="0 1 0" range="-0.6109 0.6109"/>
+            <joint name="wL_twist" class="tip_act" type="hinge" axis="1 0 0" range="-0.5236 0.5236"/>
+            <inertial pos="-0.0025 0 0" mass="0.16e-6" diaginertia="3e-13 3e-13 5e-13"/>
+            <geom type="mesh" mesh="wt_l_v_mesh" material="cf_mat"/>
+            <geom type="mesh" mesh="wt_l_m_mesh" material="wingtip_mem_mat"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- CoM-Aligned Right Wing Assembly -->
+      <body name="shoulder_R" pos="0.00455 -0.00105 0.00160">
+        <joint name="wR_cant" class="wing_act" type="hinge" axis="1 0 0" range="-0.7854 0.7854"/>
+        <inertial pos="0 0 0" mass="0.15e-6" diaginertia="1.5e-12 1.5e-12 1.5e-12"/>
+        <body name="wing_R" pos="0 0 0">
+          <joint name="wR_stroke" class="wing_act" type="hinge" axis="0 0 1" range="-1.4835 1.4835"/>
+          <joint name="wR_dev" class="wing_act" type="hinge" axis="0 -1 0" range="-0.6109 0.7854"/>
+          <joint name="wR_pitch" class="wing_act" type="hinge" axis="1 0 0" range="-1.2217 1.2217"/>
+          <inertial pos="0.0036 0 0" mass="0.40e-6" diaginertia="8e-13 8e-13 1.5e-12"/>
+          <geom type="mesh" mesh="w_r_v_mesh" material="cf_mat"/>
+          <geom type="mesh" mesh="w_r_m_mesh" material="wing_mem_mat"/>
+          <geom type="mesh" mesh="w_r_h_mesh" material="kapton_mat"/>
+          <body name="wingtip_R" pos="0.00728 0 0">
+            <joint name="wR_bend" class="tip_act" type="hinge" axis="0 -1 0" range="-0.6109 0.6109"/>
+            <joint name="wR_twist" class="tip_act" type="hinge" axis="1 0 0" range="-0.5236 0.5236"/>
+            <inertial pos="0.0025 0 0" mass="0.16e-6" diaginertia="3e-13 3e-13 5e-13"/>
+            <geom type="mesh" mesh="wt_r_v_mesh" material="cf_mat"/>
+            <geom type="mesh" mesh="wt_r_m_mesh" material="wingtip_mem_mat"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- Coriolis Ball-on-Stalk Halteres (PZT Drive + 0/90 Kapton SG + CF Stalk + Tungsten Ball) -->
+      <body name="halt_L" pos="-0.00200 -0.00485 -0.00005">
+        <joint name="hL_flap" class="halt_act" type="hinge" axis="0 1 0" range="-0.4363 0.4363"/>
+        <joint name="hL_cor" type="hinge" axis="0 0 1" stiffness="2.0e-5" damping="4.0e-8" armature="1.5e-11" range="-0.3491 0.3491"/>
+        <inertial pos="-0.001 -0.001 -0.0002" mass="0.541e-6" diaginertia="5e-13 5e-13 5e-13"/>
+        <geom type="mesh" mesh="h_l_d_mesh" material="pzt_mat"/>
+        <geom type="mesh" mesh="h_l_f_mesh" material="kapton_mat"/>
+        <geom type="mesh" mesh="h_l_s_mesh" material="cf_mat"/>
+        <geom type="mesh" mesh="h_l_b_mesh" material="tungsten_mat"/>
+      </body>
+      <body name="halt_R" pos="0.00200 -0.00485 -0.00005">
+        <joint name="hR_flap" class="halt_act" type="hinge" axis="0 1 0" range="-0.4363 0.4363"/>
+        <joint name="hR_cor" type="hinge" axis="0 0 1" stiffness="2.0e-5" damping="4.0e-8" armature="1.5e-11" range="-0.3491 0.3491"/>
+        <inertial pos="0.001 -0.001 -0.0002" mass="0.541e-6" diaginertia="5e-13 5e-13 5e-13"/>
+        <geom type="mesh" mesh="h_r_d_mesh" material="pzt_mat"/>
+        <geom type="mesh" mesh="h_r_f_mesh" material="kapton_mat"/>
+        <geom type="mesh" mesh="h_r_s_mesh" material="cf_mat"/>
+        <geom type="mesh" mesh="h_r_b_mesh" material="tungsten_mat"/>
+      </body>
+
+      <!-- 6 Hollow Carbon-Fiber Tube Legs + 2-DOF Coxa Piezo Actuators + Kapton Flexures -->
+      <body name="leg_FL" pos="-0.00220 0.00320 -0.00165">
+        <joint name="fl_swing" class="leg_act" type="hinge" axis="0 0 1" range="-0.6109 0.6109"/>
+        <joint name="fl_lift" class="leg_act" type="hinge" axis="0 1 0" range="-0.55 0.32"/>
+        <inertial pos="-0.0014 0.0014 -0.0007" mass="0.458e-6" diaginertia="5e-13 5e-13 5e-13"/>
+        <geom type="mesh" mesh="fl_m_mesh" material="motor_mat"/>
+        <geom type="mesh" mesh="fl_c_mesh" material="cf_mat"/>
+        <geom type="mesh" mesh="fl_k_mesh" material="kapton_mat"/>
+        <geom name="foot_FL" type="sphere" pos="-0.00275 0.00285 -0.00160" size="0.00020" rgba="0 0 0 0" contype="2" conaffinity="5" solref="0.004 1.4" friction="1.8 0.02 0.01"/>
+        <geom name="knee_FL" type="sphere" pos="-0.00205 0.00198  0.00110" size="0.00020" rgba="0 0 0 0" contype="2" conaffinity="4"/>
+      </body>
+      <body name="leg_FR" pos="0.00220 0.00320 -0.00165">
+        <joint name="fr_swing" class="leg_act" type="hinge" axis="0 0 1" range="-0.6109 0.6109"/>
+        <joint name="fr_lift" class="leg_act" type="hinge" axis="0 -1 0" range="-0.55 0.32"/>
+        <inertial pos="0.0014 0.0014 -0.0007" mass="0.458e-6" diaginertia="5e-13 5e-13 5e-13"/>
+        <geom type="mesh" mesh="fr_m_mesh" material="motor_mat"/>
+        <geom type="mesh" mesh="fr_c_mesh" material="cf_mat"/>
+        <geom type="mesh" mesh="fr_k_mesh" material="kapton_mat"/>
+        <geom name="foot_FR" type="sphere" pos="0.00275 0.00285 -0.00160" size="0.00020" rgba="0 0 0 0" contype="2" conaffinity="5" solref="0.004 1.4" friction="1.8 0.02 0.01"/>
+        <geom name="knee_FR" type="sphere" pos="0.00205 0.00198  0.00110" size="0.00020" rgba="0 0 0 0" contype="2" conaffinity="4"/>
+      </body>
+      <body name="leg_ML" pos="-0.00220 -0.00105 -0.00165">
+        <joint name="ml_swing" class="leg_act" type="hinge" axis="0 0 1" range="-0.5236 0.5236"/>
+        <joint name="ml_lift" class="leg_act" type="hinge" axis="0 1 0" range="-0.55 0.32"/>
+        <inertial pos="-0.0019 0 -0.0007" mass="0.702e-6" diaginertia="6e-13 6e-13 6e-13"/>
+        <geom type="mesh" mesh="ml_m_mesh" material="ttm_motor_mat"/>
+        <geom type="mesh" mesh="ml_c_mesh" material="cf_mat"/>
+        <geom type="mesh" mesh="ml_k_mesh" material="kapton_mat"/>
+        <geom name="foot_ML" type="sphere" pos="-0.00395 0.00000 -0.00160" size="0.00020" rgba="0 0 0 0" contype="2" conaffinity="5" solref="0.004 1.4" friction="1.8 0.02 0.01"/>
+        <geom name="knee_ML" type="sphere" pos="-0.00316 0.00000  0.00120" size="0.00020" rgba="0 0 0 0" contype="2" conaffinity="4"/>
+      </body>
+      <body name="leg_MR" pos="0.00220 -0.00105 -0.00165">
+        <joint name="mr_swing" class="leg_act" type="hinge" axis="0 0 1" range="-0.5236 0.5236"/>
+        <joint name="mr_lift" class="leg_act" type="hinge" axis="0 -1 0" range="-0.55 0.32"/>
+        <inertial pos="0.0019 0 -0.0007" mass="0.702e-6" diaginertia="6e-13 6e-13 6e-13"/>
+        <geom type="mesh" mesh="mr_m_mesh" material="ttm_motor_mat"/>
+        <geom type="mesh" mesh="mr_c_mesh" material="cf_mat"/>
+        <geom type="mesh" mesh="mr_k_mesh" material="kapton_mat"/>
+        <geom name="foot_MR" type="sphere" pos="0.00395 0.00000 -0.00160" size="0.00020" rgba="0 0 0 0" contype="2" conaffinity="5" solref="0.004 1.4" friction="1.8 0.02 0.01"/>
+        <geom name="knee_MR" type="sphere" pos="0.00316 0.00000  0.00120" size="0.00020" rgba="0 0 0 0" contype="2" conaffinity="4"/>
+      </body>
+      <body name="leg_HL" pos="-0.00220 -0.00515 -0.00165">
+        <joint name="hl_swing" class="leg_act" type="hinge" axis="0 0 1" range="-0.6109 0.6109"/>
+        <joint name="hl_lift" class="leg_act" type="hinge" axis="0 1 0" range="-0.55 0.32"/>
+        <inertial pos="-0.0014 -0.0014 -0.0007" mass="0.474e-6" diaginertia="5e-13 5e-13 5e-13"/>
+        <geom type="mesh" mesh="hl_m_mesh" material="motor_mat"/>
+        <geom type="mesh" mesh="hl_c_mesh" material="cf_mat"/>
+        <geom type="mesh" mesh="hl_k_mesh" material="kapton_mat"/>
+        <geom name="foot_HL" type="sphere" pos="-0.00295 -0.00295 -0.00160" size="0.00020" rgba="0 0 0 0" contype="2" conaffinity="5" solref="0.004 1.4" friction="1.8 0.02 0.01"/>
+        <geom name="knee_HL" type="sphere" pos="-0.00216 -0.00209  0.00115" size="0.00020" rgba="0 0 0 0" contype="2" conaffinity="4"/>
+      </body>
+      <body name="leg_HR" pos="0.00220 -0.00515 -0.00165">
+        <joint name="hr_swing" class="leg_act" type="hinge" axis="0 0 1" range="-0.6109 0.6109"/>
+        <joint name="hr_lift" class="leg_act" type="hinge" axis="0 -1 0" range="-0.55 0.32"/>
+        <inertial pos="0.0014 -0.0014 -0.0007" mass="0.474e-6" diaginertia="5e-13 5e-13 5e-13"/>
+        <geom type="mesh" mesh="hr_m_mesh" material="motor_mat"/>
+        <geom type="mesh" mesh="hr_c_mesh" material="cf_mat"/>
+        <geom type="mesh" mesh="hr_k_mesh" material="kapton_mat"/>
+        <geom name="foot_HR" type="sphere" pos="0.00295 -0.00295 -0.00160" size="0.00020" rgba="0 0 0 0" contype="2" conaffinity="5" solref="0.004 1.4" friction="1.8 0.02 0.01"/>
+        <geom name="knee_HR" type="sphere" pos="0.00216 -0.00209  0.00115" size="0.00020" rgba="0 0 0 0" contype="2" conaffinity="4"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="act_wL_cant" joint="wL_cant" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_wL_stroke" joint="wL_stroke" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_wL_dev" joint="wL_dev" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_wL_pitch" joint="wL_pitch" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_wL_bend" joint="wL_bend" gear="3.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_wL_twist" joint="wL_twist" gear="3.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+
+    <motor name="act_wR_cant" joint="wR_cant" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_wR_stroke" joint="wR_stroke" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_wR_dev" joint="wR_dev" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_wR_pitch" joint="wR_pitch" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_wR_bend" joint="wR_bend" gear="3.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_wR_twist" joint="wR_twist" gear="3.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+
+    <motor name="act_hL_flap" joint="hL_flap" gear="1.5e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_hL_cor" joint="hL_cor" gear="1.5e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_hR_flap" joint="hR_flap" gear="1.5e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_hR_cor" joint="hR_cor" gear="1.5e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+
+    <motor name="act_fl_swing" joint="fl_swing" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_fl_lift" joint="fl_lift" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_fr_swing" joint="fr_swing" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_fr_lift" joint="fr_lift" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_ml_swing" joint="ml_swing" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_ml_lift" joint="ml_lift" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_mr_swing" joint="mr_swing" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_mr_lift" joint="mr_lift" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_hl_swing" joint="hl_swing" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_hl_lift" joint="hl_lift" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_hr_swing" joint="hr_swing" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+    <motor name="act_hr_lift" joint="hr_lift" gear="8.0e-5" ctrllimited="true" ctrlrange="-1.0 1.0"/>
+  </actuator>
+</mujoco>
+

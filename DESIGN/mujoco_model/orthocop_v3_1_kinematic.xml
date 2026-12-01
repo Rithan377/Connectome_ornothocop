@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OrthoCop V3.1 — Kinematic MJCF for physics-tested video rendering.
+     All mesh STLs are in LOCAL coordinates (pivot at origin).
+     Thorax driven by mocap body. Wings/legs/halteres set via qpos. -->
+<mujoco model="OrthoCop_V3.1_Kinematic">
+  <compiler angle="degree" coordinate="local" meshdir="/home/rithan/orthocop_connectome/DESIGN/cad_models/parts"/>
+  
+  <option timestep="0.005" gravity="0 0 -9.81"/>
+  
+  <visual>
+    <global offwidth="1920" offheight="1080"/>
+    <quality shadowsize="4096"/>
+    <map force="0.1" zfar="2.0"/>
+  </visual>
+  
+  <default>
+    <joint damping="1e-4" armature="1e-6"/>
+    <geom contype="0" conaffinity="0"/>
+  </default>
+  
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.06 0.08 0.14" rgb2="0.01 0.02 0.04" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.13 0.15 0.19" rgb2="0.09 0.11 0.14" width="512" height="512"/>
+    <material name="ground_mat" texture="grid" texrepeat="80 80" reflectance="0.12"/>
+    <material name="chassis_mat" rgba="0.08 0.10 0.14 1"/>
+    <material name="wing_mat" rgba="0.18 0.68 0.88 0.50"/>
+    <material name="pzt_mat" rgba="0.50 0.22 0.78 1"/>
+    <material name="leg_mat" rgba="0.22 0.26 0.34 1"/>
+    <material name="ttm_mat" rgba="0.72 0.14 0.18 1"/>
+    <material name="haltere_mat" rgba="0.90 0.60 0.10 1"/>
+    <material name="fpga_mat" rgba="0.88 0.72 0.08 1"/>
+    <material name="optic_mat" rgba="0.14 0.18 0.24 1"/>
+    <material name="trans_mat" rgba="0.25 0.28 0.35 1"/>
+    
+    <mesh name="chassis_mesh" file="chassis.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="pzt_left_mesh" file="pzt_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="pzt_right_mesh" file="pzt_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wing_left_mesh" file="wing_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wing_right_mesh" file="wing_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="trans_left_mesh" file="transmission_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="trans_right_mesh" file="transmission_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="haltere_left_mesh" file="haltere_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="haltere_right_mesh" file="haltere_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fl_mesh" file="foreleg_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fr_mesh" file="foreleg_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ml_mesh" file="midleg_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="mr_mesh" file="midleg_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hl_mesh" file="hindleg_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hr_mesh" file="hindleg_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fpga_mesh" file="fpga.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="optic_mesh" file="opticflow.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+  
+  <worldbody>
+    <geom name="floor" type="plane" size="0.5 0.5 0.01" material="ground_mat"/>
+    <light directional="true" diffuse="0.80 0.80 0.88" specular="0.4 0.4 0.4" pos="0.1 0.1 0.5" dir="-0.2 -0.2 -1"/>
+    <light directional="true" diffuse="0.20 0.22 0.30" pos="-0.2 0.1 0.3" dir="0.3 -0.1 -1"/>
+    <light directional="false" diffuse="0.12 0.14 0.18" pos="0 0 0.04"/>
+    
+    <!-- Cameras — all track the thorax body so they follow during flight -->
+    <camera name="hero" pos="0.025 -0.028 0.015" xyaxes="0.7 0.7 0 -0.15 0.15 0.97" fovy="45" mode="trackcom"/>
+    <camera name="side" pos="0.038 0 0.010" xyaxes="0 1 0 0 0 1" fovy="38" mode="trackcom"/>
+    <camera name="front" pos="0 0.038 0.010" xyaxes="-1 0 0 0 0 1" fovy="38" mode="trackcom"/>
+    <camera name="top" pos="0 0 0.045" xyaxes="1 0 0 0 1 0" fovy="55" mode="trackcom"/>
+    <camera name="close" pos="0.014 -0.014 0.009" xyaxes="0.7 0.7 0 -0.15 0.15 0.97" fovy="30" mode="trackcom"/>
+    <camera name="wing_detail" pos="-0.022 0.012 0.012" xyaxes="0.4 0.9 0 -0.2 0.1 0.97" fovy="40" mode="trackcom"/>
+    <camera name="haltere_detail" pos="-0.018 -0.022 0.010" xyaxes="0.8 0.6 0 -0.1 0.15 0.98" fovy="38" mode="trackcom"/>
+    
+    <!-- Mocap pilot (kinematic drive for thorax) -->
+    <body name="pilot" mocap="true" pos="0 0 0.00350">
+      <geom type="sphere" size="0.00005" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+    </body>
+    
+    <!-- Thorax (welded to mocap pilot) -->
+    <body name="thorax" pos="0 0 0.00350">
+      <joint name="root_x" type="slide" axis="1 0 0"/>
+      <joint name="root_y" type="slide" axis="0 1 0"/>
+      <joint name="root_z" type="slide" axis="0 0 1"/>
+      <joint name="root_rx" type="hinge" axis="1 0 0"/>
+      <joint name="root_ry" type="hinge" axis="0 1 0"/>
+      <joint name="root_rz" type="hinge" axis="0 0 1"/>
+      <inertial pos="0 0 0" mass="8.52e-5" diaginertia="1.2e-10 4e-11 1.3e-10"/>
+      
+      <!-- Chassis + fixed subcomponents -->
+      <geom type="mesh" mesh="chassis_mesh" material="chassis_mat"/>
+      <geom type="mesh" mesh="fpga_mesh" material="fpga_mat"/>
+      <geom type="mesh" mesh="optic_mesh" material="optic_mat"/>
+      <geom type="mesh" mesh="pzt_left_mesh" material="pzt_mat"/>
+      <geom type="mesh" mesh="pzt_right_mesh" material="pzt_mat"/>
+      
+      <!-- Left Wing (pivot at wing shoulder tab: stroke Z, deviation Y, pitch X) -->
+      <body name="wing_L" pos="-0.0031 0.003 0.0001">
+        <joint name="wL_stroke" type="hinge" axis="0 0 1" range="-75 75"/>
+        <joint name="wL_dev" type="hinge" axis="0 1 0" range="-30 30"/>
+        <joint name="wL_pitch" type="hinge" axis="1 0 0" range="-60 60"/>
+        <inertial pos="-0.006 0 0" mass="2.28e-6" diaginertia="1e-11 5e-12 1e-11"/>
+        <geom type="mesh" mesh="wing_left_mesh" material="wing_mat"/>
+        <geom type="mesh" mesh="trans_left_mesh" material="trans_mat"/>
+      </body>
+      
+      <!-- Right Wing (symmetric: stroke Z, deviation -Y, pitch -X) -->
+      <body name="wing_R" pos="0.0031 0.003 0.0001">
+        <joint name="wR_stroke" type="hinge" axis="0 0 1" range="-75 75"/>
+        <joint name="wR_dev" type="hinge" axis="0 -1 0" range="-30 30"/>
+        <joint name="wR_pitch" type="hinge" axis="-1 0 0" range="-60 60"/>
+        <inertial pos="0.006 0 0" mass="2.28e-6" diaginertia="1e-11 5e-12 1e-11"/>
+        <geom type="mesh" mesh="wing_right_mesh" material="wing_mat"/>
+        <geom type="mesh" mesh="trans_right_mesh" material="trans_mat"/>
+      </body>
+      
+      <!-- Left Haltere (ball-on-stalk, pivots about Y) -->
+      <body name="halt_L" pos="-0.0017 -0.0035 0">
+        <joint name="hL_flap" type="hinge" axis="0 1 0" range="-20 20"/>
+        <inertial pos="-0.001 -0.001 -0.0002" mass="1.04e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="haltere_left_mesh" material="haltere_mat"/>
+      </body>
+      
+      <!-- Right Haltere -->
+      <body name="halt_R" pos="0.0017 -0.0035 0">
+        <joint name="hR_flap" type="hinge" axis="0 1 0" range="-20 20"/>
+        <inertial pos="0.001 -0.001 -0.0002" mass="1.04e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="haltere_right_mesh" material="haltere_mat"/>
+      </body>
+      
+      <!-- 6 Legs -->
+      <body name="leg_FL" pos="-0.0018 0.0035 -0.00177">
+        <joint name="fl" type="hinge" axis="0 0 1" range="-30 60"/>
+        <inertial pos="-0.002 0.001 -0.001" mass="1.01e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="fl_mesh" material="leg_mat"/>
+      </body>
+      <body name="leg_FR" pos="0.0018 0.0035 -0.00177">
+        <joint name="fr" type="hinge" axis="0 0 1" range="-60 30"/>
+        <inertial pos="0.002 0.001 -0.001" mass="1.01e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="fr_mesh" material="leg_mat"/>
+      </body>
+      <body name="leg_ML" pos="-0.0018 -0.0005 -0.00177">
+        <joint name="ml" type="hinge" axis="0 0 1" range="-25 25"/>
+        <inertial pos="-0.003 0 -0.001" mass="1.86e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="ml_mesh" material="ttm_mat"/>
+      </body>
+      <body name="leg_MR" pos="0.0018 -0.0005 -0.00177">
+        <joint name="mr" type="hinge" axis="0 0 1" range="-25 25"/>
+        <inertial pos="0.003 0 -0.001" mass="1.86e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="mr_mesh" material="ttm_mat"/>
+      </body>
+      <body name="leg_HL" pos="-0.0018 -0.005 -0.00177">
+        <joint name="hl" type="hinge" axis="0 0 1" range="-20 55"/>
+        <inertial pos="-0.002 -0.002 -0.001" mass="1.11e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="hl_mesh" material="leg_mat"/>
+      </body>
+      <body name="leg_HR" pos="0.0018 -0.005 -0.00177">
+        <joint name="hr" type="hinge" axis="0 0 1" range="-55 20"/>
+        <inertial pos="0.002 -0.002 -0.001" mass="1.11e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="hr_mesh" material="leg_mat"/>
+      </body>
+    </body>
+  </worldbody>
+  
+  <equality>
+    <weld body1="pilot" body2="thorax" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+  </equality>
+  
+  <sensor>
+    <framepos name="pos" objtype="body" objname="thorax"/>
+    <framequat name="quat" objtype="body" objname="thorax"/>
+  </sensor>
+</mujoco>

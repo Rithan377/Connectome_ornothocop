@@ -1,0 +1,9 @@
+{
+  "n_neurons": 10668,
+  "n_synapses": 527309,
+  "quant_scale": 0.155067,
+  "csr_bytes": 1624603,
+  "csr_kb": 1586.53,
+  "hyperram_capacity_kb": 4096,
+  "utilization_pct": 38.73
+}

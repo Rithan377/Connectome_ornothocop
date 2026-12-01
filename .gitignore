@@ -19,8 +19,19 @@ data/
 # Local MuJoCo binaries & dumps
 tools/
 MJMODEL.TXT
+MUJOCO_LOG.TXT
 *.log
 screenshot.png
+
+# CAD backups, waveform dumps, & scratch test files
+*.FCBak
+*.vcd
+test_gait_geometry.py
+test_wing_geometry.py
+test_wing_math.py
+test_wing_render.png
+update_gait_legs.py
+DESIGN/cad_models/*.png
 
 # Web Visualization Code & Bundles (Excluded per user request)
 graphify-out/
@@ -30,6 +41,7 @@ visualizations/js/
 visualizations/*.glb
 visualizations/*.mp4
 visualizations/*.json
+visualizations/*.png
 
 # Operating System & IDE Artifacts
 .DS_Store

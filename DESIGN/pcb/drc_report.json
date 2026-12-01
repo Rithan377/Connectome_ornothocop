@@ -1,0 +1,352 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-26T02:13:43",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "orthocop_v3_2_flex.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 101.2
+                    },
+                    "uuid": "041da1d9-cf7d-43be-ac40-69a0f6d45702"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 105.25
+                    },
+                    "uuid": "4e0be496-4b7f-49ee-8fa0-6a838ec448ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint U4_L",
+                    "pos": {
+                        "x": 98.1,
+                        "y": 97.35
+                    },
+                    "uuid": "84b90e8b-6485-4edb-aaf5-4836b309f19c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint U4_R",
+                    "pos": {
+                        "x": 101.9,
+                        "y": 97.35
+                    },
+                    "uuid": "04daf76c-1413-435e-831a-e6a291d392d4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint Y1",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 97.55
+                    },
+                    "uuid": "c4a1c800-f40d-4558-bc75-aa2e1ac11e3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint L1",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 96.4
+                    },
+                    "uuid": "9cb0dc1f-15cb-4b4d-92ee-d3e3c16490c5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint C1",
+                    "pos": {
+                        "x": 98.55,
+                        "y": 106.5
+                    },
+                    "uuid": "51d40a10-585d-4c16-9dd8-a2ac5df5f6d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint C2",
+                    "pos": {
+                        "x": 101.45,
+                        "y": 106.5
+                    },
+                    "uuid": "7c40b7c6-c811-48f8-84ef-1878f727cb52"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 98.15,
+                        "y": 105.25
+                    },
+                    "uuid": "82a6c85f-cdb0-438d-830e-a197c464db3d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 101.85,
+                        "y": 105.25
+                    },
+                    "uuid": "0f22cf52-b89d-4b19-9666-d539255d0267"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 98.15,
+                        "y": 96.3
+                    },
+                    "uuid": "b57ccfa0-45a3-4edc-8686-3106aca5086a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint J4",
+                    "pos": {
+                        "x": 101.85,
+                        "y": 96.3
+                    },
+                    "uuid": "0f53362c-f48f-4bb9-a163-2a7c211a2ee3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint J6",
+                    "pos": {
+                        "x": 98.95,
+                        "y": 94.8
+                    },
+                    "uuid": "a67a362a-73c2-4ea4-b356-08829246f685"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint J7",
+                    "pos": {
+                        "x": 101.05,
+                        "y": 94.8
+                    },
+                    "uuid": "0d1b3daa-8433-4a48-a5ae-6024c2641302"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint J8",
+                    "pos": {
+                        "x": 97.25,
+                        "y": 97.1
+                    },
+                    "uuid": "be0f6381-10b1-4ac5-ad1d-74655f76ddfc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint J9",
+                    "pos": {
+                        "x": 102.75,
+                        "y": 97.1
+                    },
+                    "uuid": "8c19bf0a-1975-48e6-ad44-49d886b91c12"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint J10",
+                    "pos": {
+                        "x": 96.55,
+                        "y": 101.05
+                    },
+                    "uuid": "7a9bb9c4-b35a-499a-a66b-3f70957f0daf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint J11",
+                    "pos": {
+                        "x": 103.45,
+                        "y": 101.05
+                    },
+                    "uuid": "93e19ab0-c8ce-4ec6-9cad-c8371eac8952"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint J12",
+                    "pos": {
+                        "x": 97.0,
+                        "y": 104.65
+                    },
+                    "uuid": "36dd8faa-eb8e-45ef-9c73-eaa88e683300"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint J13",
+                    "pos": {
+                        "x": 103.0,
+                        "y": 104.65
+                    },
+                    "uuid": "aed55b45-b1ab-4f29-8996-45f8c3657260"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OrthoCop'",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 106.7
+                    },
+                    "uuid": "108bfc50-27a9-4013-b56a-305adfc69921"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

@@ -1,0 +1,38 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.045,
+        "min_track_width": 0.05,
+        "min_via_annular_width": 0.035,
+        "min_via_diameter": 0.15,
+        "min_through_hole_diameter": 0.07,
+        "min_copper_edge_clearance": 0.12,
+        "min_hole_clearance": 0.09,
+        "min_hole_to_hole": 0.14,
+        "min_silk_clearance": 0.04,
+        "min_text_height": 0.18,
+        "min_text_thickness": 0.03,
+        "solder_mask_min_width": 0.015,
+        "solder_mask_to_copper_clearance": 0.008
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.05,
+        "track_width": 0.055,
+        "via_diameter": 0.16,
+        "via_drill": 0.08,
+        "microvia_diameter": 0.15,
+        "microvia_drill": 0.07
+      }
+    ]
+  },
+  "meta": {
+    "filename": "orthocop_v3_2_flex.kicad_pro",
+    "version": 1
+  }
+}

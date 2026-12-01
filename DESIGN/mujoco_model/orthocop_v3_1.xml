@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OrthoCop V3.1 — Dynamic MJCF (original freejoint version).
+     Updated: STL meshes re-exported in LOCAL pivot coordinates.
+     Note: Use orthocop_v3_1_kinematic.xml for video rendering (NaN-free). -->
+<mujoco model="OrthoCop_V3.1">
+  <compiler angle="degree" coordinate="local" meshdir="/home/rithan/orthocop_connectome/DESIGN/cad_models/parts"/>
+  
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicit"/>
+  
+  <visual>
+    <global offwidth="1920" offheight="1080"/>
+  </visual>
+  
+  <default>
+    <joint damping="1e-6" armature="1e-8"/>
+    <geom contype="0" conaffinity="0"/>
+    <motor ctrllimited="true" ctrlrange="-1 1"/>
+  </default>
+  
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.1 0.12 0.18" rgb2="0.02 0.03 0.05" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.15 0.17 0.20" rgb2="0.12 0.14 0.17" width="512" height="512"/>
+    <material name="ground_mat" texture="grid" texrepeat="40 40" reflectance="0.1"/>
+    <material name="chassis_mat" rgba="0.12 0.14 0.18 1"/>
+    <material name="wing_mat" rgba="0.25 0.75 0.92 0.65"/>
+    <material name="pzt_mat" rgba="0.50 0.22 0.78 1"/>
+    <material name="leg_mat" rgba="0.28 0.32 0.40 1"/>
+    <material name="ttm_mat" rgba="0.80 0.18 0.22 1"/>
+    <material name="haltere_mat" rgba="0.90 0.60 0.10 1"/>
+    <material name="fpga_mat" rgba="0.92 0.78 0.12 1"/>
+    <material name="optic_mat" rgba="0.18 0.22 0.28 1"/>
+    
+    <mesh name="chassis_mesh" file="chassis.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="pzt_left_mesh" file="pzt_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="pzt_right_mesh" file="pzt_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wing_left_mesh" file="wing_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wing_right_mesh" file="wing_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="trans_left_mesh" file="transmission_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="trans_right_mesh" file="transmission_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="haltere_left_mesh" file="haltere_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="haltere_right_mesh" file="haltere_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fl_mesh" file="foreleg_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fr_mesh" file="foreleg_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="ml_mesh" file="midleg_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="mr_mesh" file="midleg_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hl_mesh" file="hindleg_left.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hr_mesh" file="hindleg_right.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="fpga_mesh" file="fpga.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="optic_mesh" file="opticflow.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+  
+  <worldbody>
+    <geom name="floor" type="plane" size="0.5 0.5 0.01" material="ground_mat"/>
+    <light directional="true" diffuse="0.8 0.8 0.85" specular="0.3 0.3 0.3" pos="0.1 0.1 0.5" dir="-0.2 -0.2 -1"/>
+    <light directional="true" diffuse="0.3 0.3 0.4" pos="-0.2 0.1 0.3" dir="0.3 -0.1 -1"/>
+    
+    <camera name="hero" pos="0.025 -0.028 0.015" xyaxes="0.7 0.7 0 -0.15 0.15 0.97" fovy="45" mode="trackcom"/>
+    <camera name="side" pos="0.038 0 0.010" xyaxes="0 1 0 0 0 1" fovy="38" mode="trackcom"/>
+    <camera name="front" pos="0 0.038 0.010" xyaxes="-1 0 0 0 0 1" fovy="38" mode="trackcom"/>
+    
+    <body name="thorax" pos="0 0 0.00527">
+      <freejoint name="root"/>
+      <inertial pos="0 0 0" mass="0.0000852" diaginertia="1.2e-10 4e-11 1.3e-10"/>
+      
+      <geom type="mesh" mesh="chassis_mesh" material="chassis_mat"/>
+      <geom type="mesh" mesh="fpga_mesh" material="fpga_mat"/>
+      <geom type="mesh" mesh="optic_mesh" material="optic_mat"/>
+      <geom type="mesh" mesh="pzt_left_mesh" material="pzt_mat"/>
+      <geom type="mesh" mesh="pzt_right_mesh" material="pzt_mat"/>
+      
+      <body name="wing_L" pos="-0.0031 0.003 0.0001">
+        <joint name="wL_stroke" type="hinge" axis="0 0 1" range="-57.5 57.5"/>
+        <joint name="wL_pitch" type="hinge" axis="1 0 0" range="-45 45" stiffness="5e-8"/>
+        <inertial pos="-0.005 0 0" mass="2.28e-6" diaginertia="1e-11 5e-12 1e-11"/>
+        <geom type="mesh" mesh="wing_left_mesh" material="wing_mat"/>
+        <geom type="mesh" mesh="trans_left_mesh" material="chassis_mat"/>
+      </body>
+      
+      <body name="wing_R" pos="0.0031 0.003 0.0001">
+        <joint name="wR_stroke" type="hinge" axis="0 0 1" range="-57.5 57.5"/>
+        <joint name="wR_pitch" type="hinge" axis="-1 0 0" range="-45 45" stiffness="5e-8"/>
+        <inertial pos="0.005 0 0" mass="2.28e-6" diaginertia="1e-11 5e-12 1e-11"/>
+        <geom type="mesh" mesh="wing_right_mesh" material="wing_mat"/>
+        <geom type="mesh" mesh="trans_right_mesh" material="chassis_mat"/>
+      </body>
+      
+      <body name="halt_L" pos="-0.0017 -0.0035 0">
+        <joint name="hL_flap" type="hinge" axis="0 1 0" range="-15 15"/>
+        <inertial pos="-0.001 -0.001 -0.0003" mass="1.04e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="haltere_left_mesh" material="haltere_mat"/>
+      </body>
+      
+      <body name="halt_R" pos="0.0017 -0.0035 0">
+        <joint name="hR_flap" type="hinge" axis="0 1 0" range="-15 15"/>
+        <inertial pos="0.001 -0.001 -0.0003" mass="1.04e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="haltere_right_mesh" material="haltere_mat"/>
+      </body>
+      
+      <body name="leg_FL" pos="-0.0018 0.0035 -0.00177">
+        <joint name="fl" type="hinge" axis="0 0 1" range="-30 60"/>
+        <inertial pos="-0.002 0.001 -0.001" mass="1.01e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="fl_mesh" material="leg_mat"/>
+      </body>
+      <body name="leg_FR" pos="0.0018 0.0035 -0.00177">
+        <joint name="fr" type="hinge" axis="0 0 1" range="-60 30"/>
+        <inertial pos="0.002 0.001 -0.001" mass="1.01e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="fr_mesh" material="leg_mat"/>
+      </body>
+      <body name="leg_ML" pos="-0.0018 -0.0005 -0.00177">
+        <joint name="ml" type="hinge" axis="0 0 1" range="-20 20"/>
+        <inertial pos="-0.003 0 -0.001" mass="1.86e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="ml_mesh" material="ttm_mat"/>
+      </body>
+      <body name="leg_MR" pos="0.0018 -0.0005 -0.00177">
+        <joint name="mr" type="hinge" axis="0 0 1" range="-20 20"/>
+        <inertial pos="0.003 0 -0.001" mass="1.86e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="mr_mesh" material="ttm_mat"/>
+      </body>
+      <body name="leg_HL" pos="-0.0018 -0.005 -0.00177">
+        <joint name="hl" type="hinge" axis="0 0 1" range="-15 50"/>
+        <inertial pos="-0.002 -0.002 -0.001" mass="1.11e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="hl_mesh" material="leg_mat"/>
+      </body>
+      <body name="leg_HR" pos="0.0018 -0.005 -0.00177">
+        <joint name="hr" type="hinge" axis="0 0 1" range="-50 15"/>
+        <inertial pos="0.002 -0.002 -0.001" mass="1.11e-6" diaginertia="1e-12 1e-12 1e-12"/>
+        <geom type="mesh" mesh="hr_mesh" material="leg_mat"/>
+      </body>
+    </body>
+  </worldbody>
+  
+  <actuator>
+    <motor name="wL_act" joint="wL_stroke" gear="1e-8"/>
+    <motor name="wR_act" joint="wR_stroke" gear="1e-8"/>
+    <motor name="wLp_act" joint="wL_pitch" gear="5e-10"/>
+    <motor name="wRp_act" joint="wR_pitch" gear="5e-10"/>
+    <motor name="fl_act" joint="fl" gear="1e-9"/>
+    <motor name="fr_act" joint="fr" gear="1e-9"/>
+    <motor name="ml_act" joint="ml" gear="2e-9"/>
+    <motor name="mr_act" joint="mr" gear="2e-9"/>
+    <motor name="hl_act" joint="hl" gear="1e-9"/>
+    <motor name="hr_act" joint="hr" gear="1e-9"/>
+    <motor name="hL_act" joint="hL_flap" gear="1e-11"/>
+    <motor name="hR_act" joint="hR_flap" gear="1e-11"/>
+  </actuator>
+  
+  <sensor>
+    <framepos name="pos" objtype="body" objname="thorax"/>
+    <framequat name="quat" objtype="body" objname="thorax"/>
+    <framelinvel name="linvel" objtype="body" objname="thorax"/>
+    <frameangvel name="angvel" objtype="body" objname="thorax"/>
+  </sensor>
+</mujoco>

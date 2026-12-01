@@ -1,0 +1,218 @@
+{
+  "wing_pivot_mm": [
+    4.55,
+    0.5,
+    1.7
+  ],
+  "wing_split_dx_mm": 7.28,
+  "wingspan_single_mm": 13.0,
+  "wingspan_total_mm": 35.1,
+  "single_wing_area_mm2": 39.35,
+  "mean_chord_mm": 3.027,
+  "max_chord_mm": 3.966,
+  "r2_gyration_mm": 6.905,
+  "total_mass_mg": 107.85,
+  "com_mm": [
+    -0.0,
+    -1.055,
+    -0.596
+  ],
+  "mass_breakdown_mg": {
+    "Chassis": 44.234,
+    "PZT_Left": 15.628,
+    "PZT_Right": 15.628,
+    "Transmission_Left": 0.917,
+    "Wing_Left": 1.306,
+    "WingTip_Left": 0.561,
+    "Transmission_Right": 0.917,
+    "Wing_Right": 1.306,
+    "WingTip_Right": 0.561,
+    "Haltere_Left": 1.35,
+    "Haltere_Right": 1.35,
+    "Foreleg_Left": 1.041,
+    "Foreleg_Right": 1.041,
+    "Midleg_Left": 1.696,
+    "Midleg_Right": 1.696,
+    "Hindleg_Left": 1.077,
+    "Hindleg_Right": 1.077,
+    "FPGA": 10.37,
+    "OSPI_HyperRAM": 4.56,
+    "OpticFlow": 1.531
+  },
+  "haltere_pivot_mm": [
+    2.05,
+    -4.85,
+    -0.1
+  ],
+  "fpga_bounds_mm": {
+    "x": [
+      -3.0,
+      3.0
+    ],
+    "y": [
+      -4.2,
+      1.7999999999999998
+    ],
+    "z": [
+      0.165,
+      0.665
+    ]
+  },
+  "chassis_bounds_mm": {
+    "x": [
+      -4.83,
+      4.83
+    ],
+    "y": [
+      -7.85,
+      6.2
+    ],
+    "z": [
+      -2.13,
+      1.91
+    ]
+  },
+  "clearances_mm": {
+    "fpga_lateral_rail_support": 1.83,
+    "wing_above_fpga_z": 1.035,
+    "wing_outside_fpga_x": 1.55,
+    "midleg_knee_below_fpga_z": 0.395,
+    "foreleg_knee_below_fpga_z": 0.495,
+    "hindleg_knee_below_fpga_z": 0.445,
+    "ospi_fpga_gap_y": 0.0
+  },
+  "legs": {
+    "Foreleg_Left": {
+      "mount_mm": [
+        -2.35,
+        3.35,
+        -1.95
+      ],
+      "knee_mm": [
+        -4.461,
+        5.388,
+        -0.55
+      ],
+      "foot_mm": [
+        -5.2,
+        6.3,
+        -3.6
+      ],
+      "local_foot_mm": [
+        -2.85,
+        2.95,
+        -1.65
+      ]
+    },
+    "Foreleg_Right": {
+      "mount_mm": [
+        2.35,
+        3.35,
+        -1.95
+      ],
+      "knee_mm": [
+        4.461,
+        5.388,
+        -0.55
+      ],
+      "foot_mm": [
+        5.2,
+        6.3,
+        -3.6
+      ],
+      "local_foot_mm": [
+        2.85,
+        2.95,
+        -1.65
+      ]
+    },
+    "Midleg_Left": {
+      "mount_mm": [
+        -2.35,
+        -0.95,
+        -1.95
+      ],
+      "knee_mm": [
+        -5.636,
+        -0.95,
+        -0.45
+      ],
+      "foot_mm": [
+        -6.45,
+        -0.95,
+        -3.6
+      ],
+      "local_foot_mm": [
+        -4.1,
+        0.0,
+        -1.65
+      ]
+    },
+    "Midleg_Right": {
+      "mount_mm": [
+        2.35,
+        -0.95,
+        -1.95
+      ],
+      "knee_mm": [
+        5.636,
+        -0.95,
+        -0.45
+      ],
+      "foot_mm": [
+        6.45,
+        -0.95,
+        -3.6
+      ],
+      "local_foot_mm": [
+        4.1,
+        0.0,
+        -1.65
+      ]
+    },
+    "Hindleg_Left": {
+      "mount_mm": [
+        -2.35,
+        -5.25,
+        -1.95
+      ],
+      "knee_mm": [
+        -4.6,
+        -7.423,
+        -0.5
+      ],
+      "foot_mm": [
+        -5.4,
+        -8.3,
+        -3.6
+      ],
+      "local_foot_mm": [
+        -3.05,
+        -3.05,
+        -1.65
+      ]
+    },
+    "Hindleg_Right": {
+      "mount_mm": [
+        2.35,
+        -5.25,
+        -1.95
+      ],
+      "knee_mm": [
+        4.6,
+        -7.423,
+        -0.5
+      ],
+      "foot_mm": [
+        5.4,
+        -8.3,
+        -3.6
+      ],
+      "local_foot_mm": [
+        3.05,
+        -3.05,
+        -1.65
+      ]
+    }
+  }
+}
